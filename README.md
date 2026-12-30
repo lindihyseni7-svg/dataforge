@@ -96,8 +96,8 @@ Tests: `mvn test` needs an empty database (`TEST_DATABASE_URL`, or `dataforge_te
 
 | Setting | What it is for |
 |---|---|
-| `DATABASE_URL` | For example `jdbc:postgresql://host/dataforge?sslmode=require` |
-| `DATABASE_USER`, `DATABASE_PASSWORD` | The account of the database |
+| `DATABASE_URL` | The address of the database, as `postgresql://user:password@host/name` or `jdbc:postgresql://…` |
+| `DATABASE_USER`, `DATABASE_PASSWORD` | Only with a `jdbc:` address |
 | `FORWARDED_HEADERS` | `native` behind a proxy, for example on Render |
 
 ## Limits
