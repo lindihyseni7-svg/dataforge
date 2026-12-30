@@ -10,6 +10,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class DataForge {
     public static void main(String[] args) {
+        DatabaseAddress.settings(System.getenv("DATABASE_URL")).forEach(System::setProperty);
         SpringApplication.run(DataForge.class, args);
     }
 
