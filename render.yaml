@@ -1,0 +1,18 @@
+# The free setup for Render. The database is made at Neon or another provider, and its address is entered in the dashboard.
+services:
+  - type: web
+    name: dataforge
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: FORWARDED_HEADERS
+        value: native
