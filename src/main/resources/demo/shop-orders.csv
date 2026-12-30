@@ -1,0 +1,486 @@
+Order No;Date;Customer;City;Product;Pieces;Total;Paid
+10001;06.01.2026;Genta Shala;prizren;Office chair;4;476.00;TRUE
+10002;05/01/2026;Kushtrim Rexhepi; Prishtina ;Monitor arm;4;251,60 €;TRUE
+10003;2026-01-06;Kushtrim Rexhepi; Prishtina ;Notebook, A5;1;3,20 €;yes
+10004;2026-01-08;Fatos Hoxha;Peja;Office chair;1;119.00;TRUE
+10005;2026-01-08;Mentor Zeka;prishtina;Desk lamp;3;73.50;Yes
+10006;2026-01-08;Shpend Kastrati;Prishtina;Standing desk;6;2094.00;Y
+10007;2026-01-10;Petrit Haliti;Peja;Keyboard;1;€45.00;Y
+10008;2026-01-12;Teuta Maliqi;PRISHTINA;Standing desk;2;698.00;Y
+10009;2026-01-10;Kushtrim Rexhepi;Prizren;Whiteboard;1;78.40;Y
+10010;2026-01-13;Shpend Kastrati;Mitrovica;Notebook, A5;1;€3.20;yes
+10011;13/01/2026;Mentor Zeka;Prishtina;Monitor arm;1;62.90;Yes
+10012;13.01.2026;Rina Ahmeti;Prizren;Standing desk;1;349.00;Yes
+10013;2026-01-13;Arta Krasniqi;Peja;Keyboard;7;315.00;Y
+10014;2026-01-16;Petrit Haliti;Prizren;Office chair;1;119.00;Y
+10015;16.01.2026;Ilir Bytyqi;Peja;Desk lamp;7;€171.50;Yes
+10016;2026-01-17;Liridona Kelmendi;Peja;Notebook, A5;1;€3.20;yes
+10017;2026-01-16;Rina  Ahmeti;Ferizaj;Desk lamp;1;24.50;Y
+10018;2026-01-18;Petrit Haliti;Mitrovica;Standing desk;1;€349.00;No
+10019;18/01/2026;Petrit Haliti;Ferizaj;Office chair;2;238.00;Y
+10020;2026-01-18;Rina Ahmeti;Prizren;Notebook, A5;1;3.20;yes
+10021;21.01.2026;Valon  Sadiku; Gjakova ;Standing desk;1;€349.00;yes
+10022;2026-01-21;Jeta Morina;Gjilan;Desk lamp;1;24.50;yes
+10023;20.01.2026;Petrit Haliti;Gjilan;Keyboard;4;180.00;Yes
+10024;2026-01-22;Ilir Bytyqi; Gjakova ;Notebook, A5;1;3.20;TRUE
+10025;22/01/2026;Besnik Gashi;Prishtina;Desk lamp;3;73,50 €;yes
+10026;25.01.2026;Liridona Kelmendi;Prizren;Keyboard;1;45,00 €;yes
+10027;2026-01-24;Genta Shala;Prizren;Standing desk;1;349.00;yes
+10028;2026-01-26;Petrit Haliti;Prishtina;Notebook, A5;8;25.60;No
+10029;2026-01-25;Shpend Kastrati;Mitrovica;Monitor arm;1;62.90;Yes
+10030;2026-01-26;Nora Osmani; Peja ;Desk lamp;8;196,00 €;Y
+10031;2026-01-26;Ilir Bytyqi;Prishtina;Office chair;1;119.00;N
+10032;28.01.2026;Nora Osmani;Prishtina;Office chair;2;€238.00;Yes
+10033;30.01.2026;Kushtrim Rexhepi;Prishtina;Notebook, A5;1;3.20;yes
+10034;2026-01-28;Ilir Bytyqi;Prishtina;Desk lamp;6;147.00;Y
+10035;2026-01-30;Arta Krasniqi;Mitrovica;Office chair;1;119.00;TRUE
+10036;2026-02-01;Valon Sadiku;Peja;Notebook, A5;8;25.60;N
+10037;01/02/2026;Genta Shala; Prizren ;Standing desk;1;349.00;Yes
+10038;2026-02-02;Rina Ahmeti;Gjilan;Notebook, A5;-2;3.20;Y
+10039;2026-02-02;Nora Osmani;Mitrovica;Keyboard;1;45.00;TRUE
+10040;2026-02-03;Jeta Morina;Prishtina;Notebook, A5;1;3.20;yes
+10041;02.02.2026;Genta Shala;Gjakova;Notebook, A5;5;16.00;yes
+10042;03/02/2026;Shpend Kastrati;Ferizaj;Notebook, A5;1;3,20 €;yes
+10043;2026-02-04;Arta Krasniqi;Prishtina;Keyboard;8;360.00;yes
+10044;05/02/2026;Liridona Kelmendi;Prishtina;Notebook, A5;3;9.60;Y
+10045;05/02/2026;Liridona Kelmendi;Prishtina;Notebook, A5;1;3.20;no
+10046;2026-02-06;Jeta Morina;Prishtina;Desk lamp;1;24.50;Y
+10047;2026-02-09;Fatos Hoxha;Gjakova;Notebook, A5;1;3.20;No
+10048;2026-02-08;Drita Berisha;Mitrovica;Office chair;1;119.00;yes
+10049;2026-02-08;Drita Berisha; Prishtina ;Keyboard;7;315,00 €;yes
+10050;10/02/2026;Valon Sadiku;Prizren;Desk lamp;7;171.50;Yes
+10051;2026-02-11;Arta Krasniqi;Prizren;Standing desk;1;€349.00;Yes
+10052;2026-02-11;Rina Ahmeti;Mitrovica;Keyboard;1;45.00;Y
+10053;13.02.2026;Genta Shala;Pristina;Desk lamp;1;24,50 €;TRUE
+10054;14/02/2026;Jeta Morina;Ferizaj;Office chair;3;357.00;yes
+10055;2026-02-12;Valon Sadiku;Prizren;Desk lamp;1;24.50;TRUE
+10056;2026-02-13;Ilir Bytyqi;Gjakova;Office chair;1;119.00;TRUE
+10057;14/02/2026;Jeta Morina;Prishtina;Desk lamp;2;49.00;TRUE
+10058;2026-02-16;Shpend Kastrati;Ferizaj;Desk lamp;1;24.50;yes
+10059;15/02/2026;Liridona Kelmendi;Gjilan;Standing desk;2;698,00 €;TRUE
+10060;2026-02-18;Valon Sadiku;Mitrovica;Monitor arm;1;62.90;Yes
+10061;17/02/2026;Genta Shala;Prishtina;Whiteboard;1;78,40 €;Yes
+10062;2026-02-17;Genta Shala;Prishtina;Whiteboard;2;€156.80;Yes
+10063;2026-02-18;Drita Berisha;Prizren;Whiteboard;1;78.40;no
+10061;17/02/2026;Genta Shala;Prishtina;Whiteboard;1;78,40 €;Yes
+10064;2026-02-20;Kushtrim Rexhepi;Prizren;Desk lamp;1;24.50;TRUE
+10065;20/02/2026;Liridona Kelmendi;Prishtina;Monitor arm;1;62.90;Yes
+10066;2026-02-21;Drita Berisha;Prishtina;Whiteboard;1;€78.40;TRUE
+10067;23.02.2026;Ilir Bytyqi;GJILAN;Monitor arm;6;377.40;yes
+10068;2026-02-23;Besnik Gashi;Ferizaj;Desk lamp;1;24.50;yes
+10069;2026-02-22;Teuta Maliqi;Prishtina;Keyboard;1;45.00;Y
+10070;24/02/2026;Fatos Hoxha;Peja;Notebook, A5;1;3.20;yes
+10071;25/02/2026;Teuta Maliqi;PRISHTINA;Standing desk;5;€1,745.00;Yes
+10072;2026-02-26;Drita Berisha;ferizaj;Office chair;1;119.00;No
+10073;26.02.2026;Nora Osmani;Mitrovica;Desk lamp;3;73.50;Yes
+10074;27.02.2026;Teuta Maliqi;Mitrovica;Standing desk;1;349.00;Y
+10075;2026-03-01;Genta Shala;Gjakova;Desk lamp;1;24.50;yes
+10076;2026-03-01;Drita Berisha;Gjakova;Monitor arm;1;62.90;yes
+10077;28/02/2026;Shpend Kastrati;Peja;Notebook, A5;1;€3.20;Yes
+10078;2026-03-02;Mentor Zeka;Prishtina;Desk lamp;1;24.50;yes
+10079;03/03/2026;Drita Berisha;Prizren;Whiteboard;1;78,40 €;TRUE
+10080;02.03.2026;Teuta Maliqi; Mitrovica ;Office chair;1;119.00;no
+10081;2026-03-05;Ilir Bytyqi;Prizren;Desk lamp;3;€73.50;Y
+10082;05/03/2026;Genta Shala;Prishtina;Whiteboard;1;78,40 €;Y
+10083;05/03/2026;Mentor Zeka;Prishtina;Office chair;1;€119.00;Yes
+10084;2026-03-07;Ilir Bytyqi;Prizren;Desk lamp;11;€269.50;no
+10085;2026-03-07;Arta Krasniqi;Gjilan;Whiteboard;1;78.40;no
+10086;2026-03-07;Drita  Berisha;Prizren;Notebook, A5;1;€3.20;No
+10087;2026-03-09;Petrit Haliti;Ferizaj;Desk lamp;1;24.50;yes
+10088;09/03/2026;Genta Shala;Gjilan;Office chair;6;714.00;yes
+10089;2026-03-11;Kushtrim Rexhepi;Gjakova;Keyboard;1;ask Nora;Y
+10090;10/03/2026;Genta Shala;PRISHTINA;Notebook, A5;5;16.00;Yes
+10091;2026-03-11;Teuta Maliqi;Peja;Keyboard;1;€45.00;TRUE
+10092;11/03/2026;Arta Krasniqi;Prishtina;Whiteboard;1;78,40 €;TRUE
+10093;2026-03-12;Drita Berisha;Prishtina;Monitor arm;1;€62.90;Y
+10094;14.03.2026;Drita Berisha;Prishtina;Keyboard;1;45,00 €;Yes
+10095;13/03/2026;Genta Shala;Mitrovica;Monitor arm;7;440,30 €;Y
+10096;2026-03-16;Liridona Kelmendi;Prishtina;Notebook, A5;1;3,20 €;Y
+10097;17/03/2026;Kushtrim Rexhepi;Prizren;Office chair;1;119,00 €;Y
+10098;15.03.2026;Besnik Gashi;Gjakova;Standing desk;5;1745.00;N
+10099;2026-03-17;Petrit Haliti;Prishtina;Whiteboard;2;156.80;Yes
+10100;18/03/2026;Liridona Kelmendi;Prizren;Whiteboard;5;€392.00;Y
+10101;2026-03-20;Shpend Kastrati;Prizren;Standing desk;1;349.00;Y
+10102;18/03/2026;Petrit Haliti; Peja ;Monitor arm;1;62.90;yes
+10103;21/03/2026;Genta Shala;Prizren;Office chair;1;119,00 €;Y
+10104;2026-03-22;Teuta  Maliqi;Gjakova;Keyboard;1;45.00;yes
+10105;20/03/2026;Fatos Hoxha; Prishtina ;Keyboard;7;315.00;yes
+10106;2026-03-23;Mentor Zeka;Prishtina;Keyboard;12;540.00;TRUE
+10107;22.03.2026;Teuta Maliqi;Prishtina;Whiteboard;1;78,40 €;no
+10108;2026-03-25;Besnik Gashi;Prishtina;Keyboard;1;€45.00;No
+10109;23.03.2026;Arta Krasniqi;Prishtina;Notebook, A5;4;12.80;yes
+10110;2026-03-25;Valon Sadiku;PRIZREN;Keyboard;1;45,00 €;TRUE
+10111;2026-03-27;Drita Berisha; Peja ;Desk lamp;1;24,50 €;Yes
+10112;2026-03-25;Genta Shala;Gjakova;Keyboard;2;90.00;Yes
+10113;28/03/2026;Rina Ahmeti;PRISHTINA;Desk lamp;1;€24.50;Y
+10114;2026-03-28;Fatos Hoxha;Prishtina;Notebook, A5;2;6.40;No
+10115;30/03/2026;Petrit Haliti;Mitrovica;Notebook, A5;2;€6.40;Yes
+10116;29/03/2026;Valon Sadiku;Ferizaj;Keyboard;1;45.00;yes
+10117;2026-03-30;Besnik Gashi;Prishtina;Monitor arm;1;62.90;Y
+10118;01/04/2026;Ilir Bytyqi;Prishtina;Desk lamp;3;73.50;Yes
+10119;01.04.2026;Nora Osmani;Prizren;Monitor arm;1;62.90;Y
+10120;01/04/2026;Ilir Bytyqi;Prizren;Notebook, A5;1;€3.20;Y
+10121;2026-04-03;Nora Osmani;Peja;Notebook, A5;1;€3.20;yes
+10122;31/02/2026;Nora Osmani;Prizren;Notebook, A5;1;3,20 €;yes
+10123;02.04.2026;Nora Osmani;Gjakova;Standing desk;1;349,00 €;Yes
+10124;2026-04-03;Rina Ahmeti;Prishtina;Desk lamp;1;24,50 €;TRUE
+10125;2026-04-05;Besnik Gashi;Prishtina;Notebook, A5;1;3.20;TRUE
+10126;2026-04-05;Kushtrim Rexhepi;Gjilan;Monitor arm;2;€125.80;N
+10127;2026-04-07;Kushtrim Rexhepi;Gjakova;Keyboard;1;45.00;yes
+10128;07.04.2026;Shpend Kastrati;Peja;Office chair;4;476,00 €;Yes
+10129;08.04.2026;Valon Sadiku;Gjilan;Office chair;1;119.00;TRUE
+10130;2026-04-09;Jeta Morina;Ferizaj;Keyboard;2;90,00 €;yes
+10131;2026-04-09;Fatos Hoxha;Ferizaj;Keyboard;2;90.00;N
+10132;11.04.2026;Petrit Haliti;Peja;Office chair;1;119,00 €;no
+10133;2026-04-10;Ilir Bytyqi;Prishtina;Notebook, A5;4;12.80;no
+10134;2026-04-12;Shpend Kastrati; Prizren ;Desk lamp;1;24,50 €;TRUE
+10135;2026-04-13;Liridona Kelmendi;Mitrovica;Notebook, A5;1;€3.20;TRUE
+10136;13/04/2026;Drita Berisha;Gjakova;Standing desk;6;2.094,00 €;yes
+10137;2026-04-14;Petrit Haliti;Gjakova;Office chair;1;119.00;yes
+10138;13.04.2026;Teuta Maliqi;Prizren;Desk lamp;5;€122.50;Y
+10139;2026-04-14;Valon Sadiku;Gjakova;Keyboard;3;135.00;yes
+10140;2026-04-16;Valon Sadiku;Peja;Monitor arm;5;314.50;yes
+10141;16.04.2026;Teuta Maliqi;Gjakova;Monitor arm;1;€62.90;Y
+10142;2026-04-18;Arta Krasniqi;Prishtina;Office chair;3;357.00;yes
+10143;2026-04-17;Jeta Morina;Ferizaj;Keyboard;1;45.00;yes
+10141;16.04.2026;Teuta Maliqi;Gjakova;Monitor arm;1;€62.90;Y
+10144;2026-04-18;Shpend Kastrati;Prizren;Desk lamp;1;24.50;N
+10145;2026-04-19;Jeta Morina;Gjakova;Notebook, A5;1;€3.20;Yes
+10146;20.04.2026;Rina Ahmeti;PEJA;Office chair;1;€119.00;TRUE
+10147;22/04/2026;Genta Shala;Gjakova;Notebook, A5;2;6.40;Yes
+10148;22.04.2026;Ilir  Bytyqi;Gjilan;Monitor arm;1;62.90;Y
+10149;2026-04-22;Ilir Bytyqi;Prizren;Desk lamp;1;24.50;Yes
+10150;23.04.2026;Rina Ahmeti;Prizren;Office chair;1;119.00;Yes
+10151;2026-04-23;Valon Sadiku;PRISHTINA;Desk lamp;1;24,50 €;Yes
+10152;2026-04-23;Valon Sadiku;Prishtina;Notebook, A5;1;€3.20;yes
+10153;26.04.2026;Drita Berisha;Prishtina;Keyboard;1;45.00;Yes
+10154;25/04/2026;Drita Berisha;Prizren;Desk lamp;2;49.00;N
+10155;26/04/2026;Valon Sadiku;Gjakova;Office chair;3;357.00;TRUE
+10156;2026-04-27;Nora Osmani;Prishtina;Office chair;9;€1,071.00;No
+10157;29/04/2026;Mentor Zeka;Peja;Whiteboard;1;78.40;Yes
+10158;2026-04-29;Liridona Kelmendi;Prishtina;Desk lamp;6;147.00;N
+10159;2026-04-28;Liridona Kelmendi;Mitrovica;Notebook, A5;1;3.20;TRUE
+10160;2026-04-29;Kushtrim Rexhepi;Prizren;Office chair;1;119.00;Yes
+10161;2026-05-02;Petrit Haliti;Ferizaj;Desk lamp;2;49.00;yes
+10162;30/04/2026;Jeta Morina;Prishtina;Notebook, A5;1;3,20 €;TRUE
+10163;2026-05-02;Fatos  Hoxha;Prizren;Monitor arm;1;€62.90;yes
+10164;2026-05-04;;Peja;Desk lamp;6;147.00;yes
+10165;2026-05-04;Besnik  Gashi;PRIZREN;Whiteboard;1;€78.40;Yes
+10166;2026-05-05;Rina Ahmeti;Mitrovica;Notebook, A5;1;3,20 €;yes
+10167;05.05.2026;Ilir Bytyqi;Prizren;Desk lamp;3;73.50;Yes
+10168;2026-05-05;Liridona Kelmendi;Ferizaj;Notebook, A5;2;€6.40;N
+10169;2026-05-07;Mentor Zeka;Peja;Monitor arm;2;125.80;TRUE
+10170;2026-05-06;Genta Shala;Mitrovica;Notebook, A5;1;3,20 €;Y
+10171;2026-05-09;Genta  Shala;Ferizaj;Whiteboard;6;470,40 €;yes
+10172;2026-05-09;Fatos Hoxha;GJAKOVA;Office chair;1;119.00;no
+10173;2026-05-09;Shpend Kastrati;Prishtina;Office chair;2;238.00;TRUE
+10174;2026-05-09;Genta Shala;Mitrovica;Office chair;5;595.00;yes
+10175;11.05.2026;Shpend Kastrati;mitrovica;Whiteboard;6;470.40;Y
+10176;11.05.2026;Arta Krasniqi;Prizren;Keyboard;1;45.00;Yes
+10177;2026-05-12;Jeta Morina;Prishtina;Desk lamp;4;€98.00;TRUE
+10178;2026-05-13;Ilir Bytyqi;Prishtina;Keyboard;3;135.00;TRUE
+10179;2026-05-15;Besnik Gashi;Peja;Standing desk;1;349.00;yes
+10180;2026-05-15;Liridona Kelmendi;PRISHTINA;Keyboard;10;450,00 €;TRUE
+10181;16/05/2026;Drita Berisha;Prishtina;Notebook, A5;4;12.80;Yes
+10182;2026-05-16;Fatos Hoxha;Mitrovica;Monitor arm;1;62,90 €;yes
+10183;16/05/2026;Fatos Hoxha;PRIZREN;Keyboard;7;315.00;TRUE
+10184;2026-05-18;Kushtrim  Rexhepi;Ferizaj;Office chair;5;595.00;Y
+10185;17/05/2026;Fatos Hoxha;Prishtina;Notebook, A5;1;3.20;Yes
+10186;2026-05-20;Rina Ahmeti;GJAKOVA;Keyboard;2;90.00;Y
+10187;2026-05-20;Shpend Kastrati;Gjilan;Keyboard;10;450.00;Y
+10188;2026-05-19;Shpend Kastrati;Gjakova;Office chair;1;€119.00;TRUE
+10189;21/05/2026;Teuta  Maliqi;Gjakova;Notebook, A5;5;16.00;Y
+10190;2026-05-23;Besnik Gashi;Gjakova;Desk lamp;1;24.50;Yes
+10191;21.05.2026;Liridona Kelmendi;Prishtina;Keyboard;6;270,00 €;Y
+10192;2026-05-22;Drita Berisha;Ferizaj;Desk lamp;1;24.50;Y
+10193;2026-05-25;Valon Sadiku;Prizren;Desk lamp;1;24.50;Y
+10194;2026-05-23;Kushtrim Rexhepi;Prizren;Desk lamp;1;24.50;Y
+10195;25.05.2026;Besnik Gashi;Peja;Notebook, A5;1;€3.20;no
+10196;2026-05-26;Petrit Haliti;Prishtina;Desk lamp;2;49,00 €;no
+10197;2026-05-27;Genta Shala;Prizren;Office chair;1;119,00 €;Y
+10198;2026-05-28;Fatos Hoxha;Prizren;Monitor arm;1;62.90;Y
+10199;2026-05-27;Valon Sadiku;Prizren;Desk lamp;1;24.50;Y
+10200;2026-05-29;Kushtrim  Rexhepi;Mitrovica;Desk lamp;1;24.50;Y
+10201;2026-05-31;Shpend Kastrati;Peja;Keyboard;2;90.00;N
+10202;29.05.2026;Kushtrim Rexhepi;Prishtina;Standing desk;1;349,00 €;TRUE
+10203;2026-06-01;Nora Osmani;Gjakova;Notebook, A5;1;3.20;Y
+10204;2026-06-02;Nora Osmani;Gjilan;Whiteboard;5;392.00;yes
+10205;01/06/2026;Ilir Bytyqi;Prishtina;Keyboard;1500;€45.00;Yes
+10206;2026-06-02;Arta  Krasniqi;MITROVICA;Monitor arm;1;€62.90;yes
+10207;2026-06-04;Jeta Morina;Prizren;Office chair;1;119.00;TRUE
+10208;05/06/2026;Shpend Kastrati;Ferizaj;Office chair;1;119.00;Y
+10209;2026-06-05;Fatos Hoxha;Gjilan;Whiteboard;1;78.40;Yes
+10210;2026-06-05;Besnik Gashi;Gjakova;Desk lamp;1;24,50 €;Y
+10211;06/06/2026;Liridona Kelmendi;Mitrovica;Monitor arm;7;440.30;TRUE
+10212;2026-06-05;Kushtrim Rexhepi;PRISHTINA;Desk lamp;1;24.50;TRUE
+10213;2026-06-07;Rina Ahmeti;Gjakova;Whiteboard;1;78.40;TRUE
+10214;2026-06-07;Liridona Kelmendi;Gjakova;Standing desk;1;349,00 €;TRUE
+10215;2026-06-09;Kushtrim Rexhepi;Prishtina;Standing desk;3;1.047,00 €;yes
+10216;2026-06-09;Genta Shala;Mitrovica;Whiteboard;2;156.80;yes
+10217;2026-06-09;Drita Berisha;Peja;Desk lamp;3;73.50;Yes
+10218;12.06.2026;Ilir Bytyqi;Ferizaj;Desk lamp;1;24,50 €;yes
+10219;10/06/2026;Mentor Zeka;Prishtina;Desk lamp;4;98.00;yes
+10220;12/06/2026;Ilir Bytyqi;Prishtina;Notebook, A5;2;€6.40;TRUE
+10221;2026-06-13;Fatos Hoxha;Prishtina;Office chair;6;714.00;yes
+10222;14/06/2026;Genta Shala;Prizren;Office chair;1;119.00;Y
+10223;14.06.2026;Petrit Haliti;Mitrovica;Office chair;3;357.00;yes
+10224;2026-06-16;Fatos Hoxha;Prishtina;Desk lamp;3;€73.50;N
+10225;2026-06-15;Liridona Kelmendi;Peja;Standing desk;7;€2,443.00;TRUE
+10223;14.06.2026;Petrit Haliti;Mitrovica;Office chair;3;357.00;yes
+10226;2026-06-18;Besnik Gashi;Gjakova;Desk lamp;2;49.00;N
+10227;2026-06-17;Ilir Bytyqi;Peja;Whiteboard;2;156.80;yes
+10228;2026-06-19;Mentor Zeka;Prishtina;Notebook, A5;1;€3.20;Y
+10229;2026-06-20;Mentor Zeka;Prishtina;Notebook, A5;2;6.40;N
+10230;2026-06-20;Genta Shala;Peja;Monitor arm;3;188.70;Yes
+10231;2026-06-20;Mentor Zeka; Prishtina ;Notebook, A5;1;3.20;Yes
+10232;20/06/2026;Arta Krasniqi;Prizren;Whiteboard;1;78.40;TRUE
+10233;22/06/2026;Jeta Morina;ferizaj;Desk lamp;1;€24.50;yes
+10234;21.06.2026;Genta Shala; Ferizaj ;Office chair;1;119.00;N
+10235;22/06/2026;Fatos Hoxha;Ferizaj;Notebook, A5;3;9.60;Y
+10236;2026-06-24;Kushtrim Rexhepi;Prishtina;Office chair;4;476.00;TRUE
+10237;2026-06-24;Ilir Bytyqi; Mitrovica ;Keyboard;2;€90.00;Yes
+10238;25/06/2026;Valon Sadiku;Prishtina;Notebook, A5;1;3.20;Yes
+10239;27/06/2026;Shpend Kastrati;Gjilan;Office chair;1;119.00;Y
+10240;28/06/2026;Jeta Morina;Prizren;Keyboard;1;45.00;Yes
+10241;26/06/2026;Nora Osmani;Gjakova;Desk lamp;2;49.00;Yes
+10242;2026-06-27;Kushtrim Rexhepi;Gjakova;Monitor arm;1;62.90;TRUE
+10243;29.06.2026;Liridona Kelmendi;Prishtina;Desk lamp;5;122.50;Y
+10244;30.06.2026;Valon Sadiku;Prishtina;Monitor arm;1;62.90;Yes
+10245;30.06.2026;Genta Shala;Gjilan;Keyboard;3;€135.00;TRUE
+10246;02/07/2026;Ilir Bytyqi;mitrovica;Desk lamp;1;24.50;Yes
+10247;01.07.2026;Jeta Morina;Prizren;Office chair;1;119.00;Y
+10248;2026-07-01;Petrit Haliti;Ferizaj;Standing desk;3;1047.00;Y
+10249;2026-07-04;Valon Sadiku;Prishtina;Keyboard;1;45,00 €;Y
+10250;2026-07-04;Jeta Morina;Gjakova;Office chair;11;1309.00;yes
+10251;06.07.2026;Mentor Zeka;Gjilan;Notebook, A5;4;€12.80;TRUE
+10252;2026-07-04;Arta Krasniqi;Prizren;Desk lamp;1;24.50;TRUE
+10253;2026-07-06;Ilir Bytyqi;Gjakova;Monitor arm;1;62.90;yes
+10254;08.07.2026;Besnik Gashi;Prishtina;Notebook, A5;3;9.60;TRUE
+10255;07/07/2026;Kushtrim Rexhepi;PRISHTINA;Monitor arm;10;629.00;Y
+10256;08/07/2026;Genta Shala;Mitrovica;Office chair;2;n/a;Y
+10257;09/07/2026;Kushtrim Rexhepi;Gjilan;Whiteboard;2;156.80;Y
+10258;2026-07-11;Rina Ahmeti;Prizren;Notebook, A5;2;6,40 €;Y
+10259;09/07/2026;Genta Shala;Prishtina;Notebook, A5;2;6,40 €;yes
+10260;2026-07-11;Mentor Zeka;Prishtina;Keyboard;2;90,00 €;Y
+10261;2026-07-13;Petrit Haliti;Mitrovica;Standing desk;3;1047.00;no
+10262;2026-07-12;Arta  Krasniqi;FERIZAJ;Keyboard;1;45,00 €;Yes
+10263;12.07.2026;Kushtrim Rexhepi;ferizaj;Whiteboard;2;156.80;yes
+10264;14/07/2026;Arta Krasniqi;Gjakova;Whiteboard;1;78.40;Y
+10265;14.07.2026;Besnik Gashi;Gjilan;Notebook, A5;1;3.20;No
+10266;2026-07-14;Nora Osmani;Peja;Whiteboard;1;78.40;yes
+10267;2026-07-17;Drita Berisha;Prizren;Standing desk;1;349,00 €;yes
+10268;2026-07-18;Liridona Kelmendi;Gjilan;Monitor arm;1;€62.90;Y
+10269;2026-07-18;Liridona Kelmendi;Prishtina;Office chair;1;119,00 €;Yes
+10270;17/07/2026;Genta Shala;Prishtina;Keyboard;1;€45.00;N
+10271;18.07.2026;Arta Krasniqi;Prizren;Notebook, A5;1;3,20 €;yes
+10272;20.07.2026;Arta Krasniqi;Prishtina;Notebook, A5;1;3.20;TRUE
+10273;2026-07-20;Kushtrim Rexhepi;Prishtina;Office chair;3;357.00;TRUE
+10274;2026-07-20;Ilir Bytyqi;Prizren;Whiteboard;3;235.20;yes
+10275;2026-07-21;Nora Osmani;Gjakova;Keyboard;1;45,00 €;TRUE
+10276;22.07.2026;Shpend Kastrati;GJILAN;Whiteboard;1;78.40;No
+10277;24.07.2026;Petrit Haliti;prishtina;Desk lamp;2;€49.00;No
+10278;2026-07-25;Kushtrim Rexhepi; Prishtina ;Keyboard;1;€45.00;Yes
+10279;2026-07-25;Drita Berisha; Gjilan ;Office chair;1;€119.00;Yes
+10280;26.07.2026;Petrit Haliti;Gjilan;Whiteboard;1;78.40;yes
+10281;25.07.2026;Liridona Kelmendi;PRISHTINA;Whiteboard;1;78.40;Yes
+10282;28/07/2026;Teuta Maliqi;Peja;Keyboard;2;90.00;TRUE
+10283;2026-07-28;Genta Shala; Prizren ;Standing desk;1;€349.00;no
+10284;2026-07-29;Rina Ahmeti;mitrovica;Notebook, A5;2;€6.40;Y
+10285;30.07.2026;Teuta Maliqi;PEJA;Desk lamp;8;196.00;TRUE
+10286;29/07/2026;Rina Ahmeti;Prizren;Office chair;9;1071.00;yes
+10287;2026-07-31;Liridona Kelmendi;Prishtina;Notebook, A5;4;12,80 €;Y
+10288;2026-08-01;Jeta Morina;Peja;Notebook, A5;1;€3.20;Yes
+10289;2026-08-01;Rina Ahmeti;Prizren;Notebook, A5;1;3.20;Y
+10290;02/08/2026;Drita Berisha; Prishtina ;Desk lamp;1;24.50;Yes
+10291;2026-08-03;Genta Shala;Prizren;Keyboard;1;45.00;Y
+10292;2026-08-02;Ilir Bytyqi;Prizren;Keyboard;6;270.00;Yes
+10293;2026-08-03;Genta  Shala;Prizren;Notebook, A5;2;6.40;Y
+10294;04.08.2026;Shpend Kastrati;Gjakova;Notebook, A5;1;3.20;N
+10295;2026-08-06;Petrit Haliti;prishtina;Desk lamp;4;98.00;N
+10296;2026-08-05;Fatos Hoxha;Peja;Monitor arm;1;62,90 €;TRUE
+10297;2026-08-06;Arta Krasniqi;GJAKOVA;Notebook, A5;1;€3.20;Yes
+10298;2026-08-06;Kushtrim Rexhepi;Gjilan;Keyboard;1;45.00;yes
+10299;09.08.2026;Nora Osmani;Peja;Office chair;2;238,00 €;No
+10300;2026-08-09;Nora Osmani;Prishtina;Whiteboard;1;78.40;Y
+10301;11/08/2026;Rina Ahmeti;Peja;Monitor arm;1;62,90 €;yes
+10302;soon;Besnik Gashi;Prishtina;Keyboard;6;270,00 €;TRUE
+10303;2026-08-12;Besnik Gashi;Ferizaj;Office chair;1;119.00;yes
+10304;13.08.2026;Jeta Morina;Ferizaj;Keyboard;1;45.00;Yes
+10305;2026-08-11;Genta Shala;Gjilan;Office chair;2;238,00 €;Y
+10306;12/08/2026;Ilir Bytyqi;prishtina;Whiteboard;1;78,40 €;Y
+10307;15/08/2026;Teuta  Maliqi;Gjakova;Desk lamp;1;24.50;Y
+10308;16/08/2026;Genta Shala;Prizren;Desk lamp;1;24.50;no
+10309;15/08/2026;Genta Shala;gjakova;Desk lamp;1;24.50;Yes
+10310;2026-08-15;Petrit Haliti;Prishtina;Whiteboard;13;1019.20;TRUE
+10311;2026-08-16;Jeta Morina;Peja;Notebook, A5;2;6.40;No
+10312;18/08/2026;Mentor Zeka;Prishtina;Keyboard;8;360.00;TRUE
+10313;18/08/2026;Kushtrim Rexhepi;Prizren;Standing desk;1;349.00;Yes
+10311;2026-08-16;Jeta Morina;Peja;Notebook, A5;2;6.40;No
+10314;2026-08-18;Rina Ahmeti;prizren;Office chair;1;119.00;Y
+10315;21/08/2026;Ilir Bytyqi;PRIZREN;Keyboard;1;45.00;Yes
+10316;2026-08-19;Fatos Hoxha;Prishtina;Desk lamp;1;24.50;yes
+10317;2026-08-21;Rina Ahmeti;Peja;Whiteboard;5;392.00;Yes
+10318;2026-08-22;Jeta Morina;Gjakova;Desk lamp;3;73.50;Y
+10319;23/08/2026;Fatos Hoxha;Prishtina;Keyboard;1;45.00;Y
+10320;22/08/2026;Besnik Gashi;Prishtina;Notebook, A5;1;3.20;Y
+10321;24/08/2026;Shpend Kastrati;Prishtina;Notebook, A5;1;€3.20;yes
+10322;2026-08-26;Nora  Osmani;Ferizaj;Office chair;1;119.00;Yes
+10323;2026-08-24;Besnik Gashi;Gjilan;Notebook, A5;1;3,20 €;TRUE
+10324;25/08/2026;Liridona Kelmendi;Gjilan;Whiteboard;5;392.00;Y
+10325;2026-08-28;Fatos Hoxha;Prishtina;Notebook, A5;4;12.80;TRUE
+10326;29/08/2026;Besnik Gashi;Prizren;Notebook, A5;3;9.60;Y
+10327;29/08/2026;Shpend Kastrati;FERIZAJ;Office chair;1;119.00;TRUE
+10328;2026-08-28;Nora  Osmani;Peja;Office chair;1;119,00 €;TRUE
+10329;2026-08-30;Kushtrim Rexhepi;Prishtina;Notebook, A5;1;3,20 €;yes
+10330;30.08.2026;Rina Ahmeti;Prizren;Desk lamp;5;122,50 €;Yes
+10331;30/08/2026;Ilir Bytyqi;Prishtina;Desk lamp;2;49,00 €;TRUE
+10332;2026-08-31;Liridona Kelmendi;Gjakova;Office chair;2;€238.00;TRUE
+10333;03/09/2026;Besnik Gashi;Gjilan;Monitor arm;1;€62.90;TRUE
+10334;02.09.2026;Genta Shala;Ferizaj;Notebook, A5;1;3,20 €;Yes
+10335;2026-09-03;Ilir Bytyqi;Ferizaj;Keyboard;1;45.00;N
+10336;03/09/2026;Rina Ahmeti;Peja;Whiteboard;1;78.40;Y
+10337;2026-09-03;Jeta Morina;Peja;Notebook, A5;1;3.20;TRUE
+10338;2026-09-05;Ilir Bytyqi;Prishtina;Notebook, A5;1;€3.20;Y
+10339;06/09/2026;Valon Sadiku;Prishtina;Desk lamp;5;€122.50;yes
+10340;07/09/2026;Valon Sadiku;gjakova;Notebook, A5;1;3.20;Yes
+10341;07.09.2026;Teuta Maliqi;Ferizaj;Office chair;4;476.00;Yes
+10342;2026-09-09;Fatos Hoxha;Ferizaj;Notebook, A5;1;€3.20;N
+10343;2026-09-10;;Ferizaj;Standing desk;7;2.443,00 €;yes
+10344;2026-09-10;Genta Shala;Peja;Keyboard;2;90.00;Yes
+10345;11/09/2026;Kushtrim Rexhepi;Peja;Monitor arm;2;125,80 €;yes
+10346;12.09.2026;Fatos Hoxha;Gjilan;Notebook, A5;3;9.60;TRUE
+10347;13.09.2026;Liridona Kelmendi;Ferizaj;Notebook, A5;2;6.40;Yes
+10348;12/09/2026;Arta  Krasniqi;Gjakova;Office chair;4;476.00;Yes
+10349;2026-09-13;Besnik Gashi;Prishtina;Notebook, A5;1;3.20;yes
+10350;2026-09-15;Jeta Morina;Prishtina;Whiteboard;2;156,80 €;Y
+10351;2026-09-14;Liridona Kelmendi;Ferizaj;Keyboard;1;45,00 €;no
+10352;16.09.2026;Nora Osmani;Gjakova;Desk lamp;2;49,00 €;yes
+10353;2026-09-16;Jeta Morina;prishtina;Desk lamp;3;€73.50;yes
+10354;17.09.2026;Jeta Morina;Peja;Notebook, A5;9;€28.80;Yes
+10355;2026-09-17;Jeta Morina;Prizren;Notebook, A5;2;€6.40;Y
+10356;18/09/2026;Mentor  Zeka;Prishtina;Notebook, A5;2;€6.40;yes
+10357;19.09.2026;Valon Sadiku;Peja;Office chair;1;119,00 €;Y
+10358;21.09.2026;Rina Ahmeti;Prishtina;Desk lamp;1;24,50 €;TRUE
+10359;2026-09-19;Shpend Kastrati;Prishtina;Office chair;1;119,00 €;TRUE
+10360;20.09.2026;Jeta Morina;Gjilan;Keyboard;1;45.00;yes
+10361;21.09.2026;Kushtrim Rexhepi;prishtina;Standing desk;5;1745.00;TRUE
+10362;21/09/2026;Besnik Gashi;Gjilan;Desk lamp;2;49.00;N
+10363;2026-09-22;Fatos Hoxha;Gjilan;Keyboard;1;45.00;yes
+10364;2026-09-25;Besnik Gashi;PRISHTINA;Notebook, A5;1;3,20 €;N
+10365;24.09.2026;Shpend Kastrati;Prishtina;Desk lamp;1;€24.50;yes
+10366;26.09.2026;Nora  Osmani;Prishtina;Notebook, A5;5;16.00;Yes
+10367;2026-09-27;Besnik Gashi;Gjakova;Keyboard;1;45.00;TRUE
+10368;2026-09-26;Fatos Hoxha;Ferizaj;Notebook, A5;2;6.40;Yes
+10369;28/09/2026;Kushtrim Rexhepi;Gjilan;Notebook, A5;1;3.20;Y
+10370;2026-09-27;Arta Krasniqi;Prishtina;Office chair;2;238,00 €;N
+10371;30/09/2026;Jeta Morina;Mitrovica;Notebook, A5;3;9.60;TRUE
+10372;29/09/2026;Ilir Bytyqi; Gjakova ;Desk lamp;1;24.50;yes
+10373;30.09.2026;Ilir Bytyqi;Mitrovica;Keyboard;6;€270.00;yes
+10374;2026-09-30;Shpend Kastrati;Peja;Standing desk;1;€349.00;Y
+10375;2026-10-01;Ilir Bytyqi;Prishtina;Notebook, A5;1;3,20 €;Yes
+10376;2026-10-04;Kushtrim Rexhepi;Mitrovica;Monitor arm;6;377.40;Yes
+10377;2026-10-04;Liridona Kelmendi;Prizren;Office chair;7;833,00 €;TRUE
+10378;03.10.2026;Nora Osmani;Prishtina;Office chair;2;€238.00;Yes
+10379;2026-10-06;Drita  Berisha;gjakova;Desk lamp;1;24.50;TRUE
+10380;06/10/2026;Liridona Kelmendi;Mitrovica;Monitor arm;5;314.50;No
+10381;2026-10-06;Nora Osmani;Prizren;Desk lamp;1;24.50;Yes
+10382;2026-10-06;Drita Berisha;Gjilan;Desk lamp;2;49.00;Yes
+10383;08.10.2026;Liridona  Kelmendi;gjakova;Keyboard;1;45.00;no
+10384;2026-10-09;Ilir Bytyqi;Prishtina;Notebook, A5;1;3.20;Y
+10385;09/10/2026;Arta Krasniqi;Prishtina;Desk lamp;1;24.50;No
+10386;2026-10-09;Rina Ahmeti;Gjilan;Desk lamp;1;€24.50;Yes
+10387;2026-10-10;Valon Sadiku;mitrovica;Notebook, A5;1;3.20;Y
+10388;12.10.2026;Besnik Gashi;Prishtina;Desk lamp;3;73,50 €;TRUE
+10389;2026-10-13;Besnik Gashi;Prishtina;Desk lamp;4;98,00 €;yes
+10390;12/10/2026;Teuta Maliqi;Gjakova;Office chair;1;119.00;Yes
+10391;14/10/2026;Arta Krasniqi;Gjakova;Notebook, A5;0;3.20;TRUE
+10392;2026-10-14;Besnik Gashi;Gjilan;Standing desk;5;1.745,00 €;yes
+10393;14.10.2026;Mentor Zeka;Prizren;Office chair;1;119.00;Yes
+10394;15.10.2026;Valon Sadiku;Prishtina;Monitor arm;1;€62.90;TRUE
+10395;2026-10-15;Mentor Zeka;Mitrovica;Monitor arm;1;62.90;Yes
+10396;18/10/2026;Petrit Haliti;Ferizaj;Desk lamp;4;98.00;TRUE
+10397;2026-10-17;Liridona Kelmendi; Prishtina ;Office chair;8;952.00;No
+10398;2026-10-17;Kushtrim Rexhepi;Prizren;Office chair;4;476.00;Y
+10399;2026-10-20;Shpend Kastrati;Prishtina;Monitor arm;4;€251.60;yes
+10400;2026-10-20;Drita Berisha;Peja;Notebook, A5;4;12.80;Y
+10401;22.10.2026;Jeta Morina;Prizren;Keyboard;1;€45.00;Y
+10402;22.10.2026;Drita Berisha;Ferizaj;Office chair;2;238.00;yes
+10403;2026-10-22;Nora Osmani;Ferizaj;Desk lamp;1;24,50 €;No
+10401;22.10.2026;Jeta Morina;Prizren;Keyboard;1;€45.00;Y
+10404;23.10.2026;Petrit Haliti;Prizren;Monitor arm;1;62.90;TRUE
+10405;2026-10-24;Shpend Kastrati;Gjakova;Monitor arm;1;€62.90;TRUE
+10406;2026-10-25;Arta Krasniqi; Gjakova ;Notebook, A5;1;3.20;yes
+10407;2026-10-26;Jeta Morina;Prizren;Notebook, A5;2;€6.40;Yes
+10408;25/10/2026;Arta Krasniqi;PEJA;Monitor arm;2;125.80;yes
+10409;25.10.2026;Ilir Bytyqi;PRISHTINA;Notebook, A5;10;32,00 €;Y
+10410;2026-10-26;Petrit Haliti;Prizren;Monitor arm;1;62.90;Yes
+10411;29/10/2026;Liridona Kelmendi;Prishtina;Notebook, A5;1;3,20 €;yes
+10412;2026-10-29;Shpend Kastrati;Prizren;Notebook, A5;1;3.20;TRUE
+10413;29.10.2026;Kushtrim  Rexhepi;Gjakova;Notebook, A5;1;3.20;TRUE
+10414;2026-10-29;Liridona Kelmendi;PEJA;Keyboard;1;45.00;TRUE
+10415;2026-11-01;Jeta Morina;Gjilan;Desk lamp;1;24.50;Y
+10416;2026-10-31;Nora Osmani;Peja;Desk lamp;3;73.50;yes
+10417;01/11/2026;Arta Krasniqi;Prishtina;Office chair;1;119.00;Yes
+10418;2026-11-03;Drita Berisha;Gjakova;Monitor arm;1;62,90 €;no
+10419;03/11/2026;Petrit Haliti;Peja;Notebook, A5;3;9.60;No
+10420;02/11/2026;Genta Shala;Prishtina;Notebook, A5;1;3.20;yes
+10421;2026-11-04;Fatos Hoxha;Ferizaj;Notebook, A5;1;€3.20;TRUE
+10422;2026-11-04;Kushtrim Rexhepi;Prishtina;Notebook, A5;1;3,20 €;Y
+10423;06/11/2026;Rina Ahmeti;Prizren;Whiteboard;2;€156.80;yes
+10424;06/11/2026;Fatos Hoxha;GJILAN;Keyboard;4;€180.00;N
+10425;07/11/2026;Nora Osmani;Pristina;Notebook, A5;1;3,20 €;Yes
+10426;2026-11-08;Besnik Gashi;Gjilan;Whiteboard;1;78.40;Y
+10427;08/11/2026;Rina Ahmeti;Prishtina;Whiteboard;1;78.40;N
+10428;08/11/2026;Ilir Bytyqi;Ferizaj;Notebook, A5;1;3.20;Y
+10429;11.11.2026;Besnik Gashi;Prizren;Notebook, A5;4;€12.80;Yes
+10430;11/11/2026;Teuta Maliqi;Mitrovica;Monitor arm;1;62.90;Yes
+10431;2026-11-11;Arta Krasniqi;Gjilan;Office chair;1;119,00 €;Y
+10212;12/11/2026;Rina Ahmeti;Prizren;Keyboard;5;225.00;N
+10433;2026-11-12;Drita Berisha;Peja;Monitor arm;5;314.50;N
+10434;2026-11-12;Besnik Gashi; Prizren ;Keyboard;1;45.00;Y
+10435;13/11/2026;Kushtrim Rexhepi;Ferizaj;Keyboard;1;45.00;Yes
+10436;15/11/2026;Jeta Morina;Prizren;Whiteboard;1;78.40;N
+10437;2026-11-15;Ilir Bytyqi;Prishtina;Notebook, A5;2;6,40 €;Yes
+10438;17/11/2026;Jeta Morina; Peja ;Whiteboard;2;156.80;Y
+10439;18/11/2026;Liridona Kelmendi;PRISHTINA;Desk lamp;2;49,00 €;yes
+10440;19.11.2026;Liridona Kelmendi;Pristina;Notebook, A5;1;€3.20;TRUE
+10441;2026-11-19;Jeta Morina;PRISHTINA;Notebook, A5;6;19.20;TRUE
+10442;2026-11-18;Nora Osmani;Prizren;Keyboard;15;675.00;TRUE
+10443;2026-11-20;Shpend Kastrati;prizren;Desk lamp;1;24.50;TRUE
+10444;2026-11-20;Valon Sadiku;Prizren;Desk lamp;1;24.50;TRUE
+10445;20/11/2026;Rina Ahmeti;Prishtina;Notebook, A5;1;3.20;Yes
+10446;2026-11-21;Valon Sadiku;Prizren;Keyboard;6;270.00;Yes
+10447;2026-11-24;Genta Shala;Gjakova;Notebook, A5;1;3,20 €;TRUE
+10448;24/11/2026;Ilir Bytyqi;Prishtina;Office chair;5;595.00;Yes
+10449;24/11/2026;Nora Osmani;Gjakova;Monitor arm;1;62.90;TRUE
+10450;2026-11-24;Petrit Haliti;Gjilan;Keyboard;1;45,00 €;Yes
+10451;2026-11-25;Jeta Morina;Prishtina;Notebook, A5;1;€3.20;Yes
+10452;25/11/2026;Drita Berisha;FERIZAJ;Desk lamp;4;98.00;yes
+10453;28/11/2026;Genta  Shala; Mitrovica ;Office chair;1;€119.00;yes
+10454;27.11.2026;Ilir Bytyqi;Prishtina;Standing desk;7;2443.00;TRUE
+10455;2026-11-27;Valon Sadiku;Mitrovica;Whiteboard;3;235.20;Yes
+10456;2026-11-29;Besnik Gashi;FERIZAJ;Keyboard;5;€225.00;yes
+10457;29.11.2026;Genta Shala;Peja;Notebook, A5;1;€3.20;no
+10458;01.12.2026;Jeta Morina;Peja;Notebook, A5;1;€3.20;TRUE
+10459;2026-11-30;Liridona  Kelmendi;Mitrovica;Desk lamp;2;49.00;Y
+10460;2026-12-03;Nora Osmani;Prishtina;Notebook, A5;1;3,20 €;yes
+10461;2026-12-03;Drita Berisha;Peja;Notebook, A5;2;€6.40;Y
+10462;2026-12-02;Shpend Kastrati;Prizren;Notebook, A5;1;3.20;yes
+10463;2026-12-03;Liridona Kelmendi;Prishtina;Standing desk;6;2094.00;Y
+10464;2026-12-05;Nora Osmani; Prizren ;Whiteboard;1;€78.40;yes
+10465;2026-12-06;Rina  Ahmeti;Gjilan;Desk lamp;1;€24.50;No
+10466;06.12.2026;Valon Sadiku;Gjilan;Office chair;1;€119.00;yes
+10467;2026-12-08;Liridona Kelmendi;Prizren;Desk lamp;6;147,00 €;Y
+10468;07/12/2026;Rina Ahmeti;peja;Notebook, A5;1;€3.20;yes
+10469;2026-12-09;Teuta Maliqi;Peja;Keyboard;1;45.00;No
+10470;2026-12-09;Valon Sadiku;Peja;Desk lamp;1;24.50;no
+10471;2026-12-10;Fatos Hoxha;Mitrovica;Office chair;2;238.00;yes
+10472;11/12/2026;Fatos Hoxha;Mitrovica;Monitor arm;1;62.90;No
+10473;12.12.2026;Ilir Bytyqi;Prizren;Keyboard;1;45.00;Yes
+10474;2026-12-11;Fatos Hoxha;Ferizaj;Desk lamp;1;24.50;Y
+10475;2026-12-12;Shpend Kastrati;Prishtina;Desk lamp;5;€122.50;yes
+10476;2026-12-13;Jeta Morina;Mitrovica;Notebook, A5;1;€3.20;N
+10477;14/12/2026;Rina Ahmeti;Mitrovica;Office chair;2;238,00 €;TRUE
+10478;2026-12-15;Arta Krasniqi;Mitrovica;Whiteboard;12;€940.80;Y
+10479;2026-12-16;Liridona Kelmendi; Peja ;Desk lamp;1;24.50;Yes
+10480;2026-12-17;Valon Sadiku;PRIZREN;Keyboard;1;€45.00;Y
