@@ -1,0 +1,23 @@
+spring:
+  application.name: dataforge
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/dataforge}
+    username: ${DATABASE_USER:dataforge}
+    password: ${DATABASE_PASSWORD:dataforge}
+    hikari.maximum-pool-size: 8
+  servlet.multipart: { max-file-size: 5MB, max-request-size: 6MB }
+  threads.virtual.enabled: true
+  session:
+    timeout: 14d
+    jdbc.initialize-schema: never
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: ${FORWARDED_HEADERS:none}
+  servlet.session.cookie: { same-site: strict, http-only: true, max-age: 14d }
+  error.include-message: never
+springdoc.api-docs.path: /api/description
+dataforge:
+  # Only for tests: lets the app read files from the own computer.
+  allow-private-addresses: false
+  worker: true
+  demo-url: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.csv
