@@ -1,0 +1,8 @@
+target/
+node_modules/
+src/main/resources/static/
+.env
+.idea/
+*.iml
+test-results/
+playwright-report/
