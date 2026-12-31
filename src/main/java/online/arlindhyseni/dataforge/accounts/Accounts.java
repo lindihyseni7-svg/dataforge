@@ -5,6 +5,7 @@ import java.time.Duration;
 import java.time.ZoneOffset;
 import java.util.Locale;
 import java.util.UUID;
+import online.arlindhyseni.dataforge.data.History;
 import online.arlindhyseni.dataforge.data.Warehouse;
 import online.arlindhyseni.dataforge.web.Problem;
 import org.slf4j.LoggerFactory;
@@ -25,13 +26,15 @@ public class Accounts {
     private final JdbcClient db;
     private final PasswordEncoder passwords;
     private final Warehouse warehouse;
+    private final History history;
     private final Clock clock;
     private final String nobody;
 
-    Accounts(JdbcClient db, PasswordEncoder passwords, Warehouse warehouse, Clock clock) {
+    Accounts(JdbcClient db, PasswordEncoder passwords, Warehouse warehouse, History history, Clock clock) {
         this.db = db;
         this.passwords = passwords;
         this.warehouse = warehouse;
+        this.history = history;
         this.clock = clock;
         nobody = passwords.encode(UUID.randomUUID().toString());
     }
@@ -75,6 +78,7 @@ public class Accounts {
     @Transactional
     public void deleteDataset(UUID user, UUID dataset) {
         var table = db.sql("select table_name from datasets where id = ? and user_id = ? for update").params(dataset, user).query((row, number) -> java.util.Optional.ofNullable(row.getString(1))).optional().orElseThrow(Problem::notFound);
+        history.add(user, dataset, db.sql("select name from datasets where id = ?").param(dataset).query(String.class).single(), History.Kind.DELETED, "");
         db.sql("delete from datasets where id = ?").param(dataset).update();
         table.ifPresent(warehouse::drop);
     }
