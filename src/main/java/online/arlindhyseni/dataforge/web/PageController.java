@@ -13,7 +13,7 @@ class PageController {
 
     PageController(JdbcClient db) { this.db = db; }
 
-    @GetMapping({"/login", "/register", "/desk", "/desk/**", "/p/*", "/settings"})
+    @GetMapping({"/login", "/register", "/desk", "/desk/**", "/p/*", "/settings", "/map", "/history", "/photos"})
     String page() { return "forward:/index.html"; }
 
     @GetMapping("/api/health")
