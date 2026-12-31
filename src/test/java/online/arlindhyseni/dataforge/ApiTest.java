@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import online.arlindhyseni.dataforge.accounts.Accounts;
+import online.arlindhyseni.dataforge.accounts.Guests;
 import online.arlindhyseni.dataforge.runs.Runs;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +37,7 @@ class ApiTest {
     @Autowired JdbcClient db;
     @Autowired Runs runs;
     @Autowired Accounts accounts;
+    @Autowired Guests guests;
 
     private record Answer(int status, String text, JsonNode json) {}
 
@@ -264,6 +266,20 @@ class ApiTest {
         db.sql("update users set created_at = now() - interval '25 hours' where is_demo").update();
         accounts.deleteOldDemos();
         assertThat(guest.get("/api/account/me").json().get("user").isNull()).isTrue();
+    }
+
+    @Test
+    void aFilledDemoWaitsForItsVisitor() {
+        guests.prepare();
+        db.sql("update users set created_at = now() - interval '3 days' where is_waiting").update();
+        accounts.deleteOldDemos();
+        var waiting = db.sql("select id from users where is_waiting").query(java.util.UUID.class).list();
+        assertThat(waiting).hasSize(1);
+        var guest = new Person();
+        assertThat(guest.call("POST", "/api/account/demo", null).json().at("/user/id").asString()).isEqualTo(waiting.getFirst().toString());
+        accounts.deleteOldDemos();
+        assertThat(guest.get("/api/datasets").json()).hasSize(3);
+        assertThat(db.sql("select count(*) from users where is_waiting").query(Integer.class).single()).isZero();
     }
 
     @Test

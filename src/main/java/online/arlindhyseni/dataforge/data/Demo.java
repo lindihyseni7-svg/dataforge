@@ -138,10 +138,15 @@ public class Demo {
                 new Rule(RuleKind.RANGE, "Pieces", BigDecimal.ONE, BigDecimal.valueOf(100), null))));
     }
 
-    /** The visitor finds everything ready. */
+    /** Each step of the demo needs the table of the one before. */
     private void finish(UUID id) {
         runs.start(id, "FIRST");
-        runs.doNext(id);
+        if (runs.doNext(id)) return;
+        // The worker was faster and has it already.
+        var end = clock.instant().plusSeconds(60);
+        while (db.sql("select exists (select 1 from runs where dataset_id = ? and status in ('QUEUED', 'RUNNING'))").param(id).query(Boolean.class).single() && clock.instant().isBefore(end)) {
+            try { Thread.sleep(100); } catch (InterruptedException stop) { Thread.currentThread().interrupt(); return; }
+        }
     }
 
     private void describe(UUID id, String text, List<String> tags, Map<String, String> notes) {

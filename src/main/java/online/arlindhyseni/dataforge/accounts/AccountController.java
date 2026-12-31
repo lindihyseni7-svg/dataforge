@@ -8,7 +8,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.UUID;
-import online.arlindhyseni.dataforge.data.Demo;
 import online.arlindhyseni.dataforge.web.Problem;
 import online.arlindhyseni.dataforge.web.Security;
 import org.springframework.http.HttpStatus;
@@ -34,13 +33,13 @@ class AccountController {
 
     private final Accounts accounts;
     private final Attempts attempts;
-    private final Demo demo;
+    private final Guests guests;
     private final SecurityContextRepository contexts;
 
-    AccountController(Accounts accounts, Attempts attempts, Demo demo, SecurityContextRepository contexts) {
+    AccountController(Accounts accounts, Attempts attempts, Guests guests, SecurityContextRepository contexts) {
         this.accounts = accounts;
         this.attempts = attempts;
-        this.demo = demo;
+        this.guests = guests;
         this.contexts = contexts;
     }
 
@@ -67,9 +66,7 @@ class AccountController {
     @PostMapping("/demo")
     Me demo(HttpServletRequest request, HttpServletResponse response) {
         attempts.count(request.getRemoteAddr());
-        var id = accounts.createDemo();
-        demo.fill(id);
-        return start(id, request, response);
+        return start(guests.welcome(), request, response);
     }
 
     @PostMapping("/logout")

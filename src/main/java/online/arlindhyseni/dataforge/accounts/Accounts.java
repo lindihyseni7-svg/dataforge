@@ -19,6 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 public class Accounts {
     static final Duration DEMO_LIVES = Duration.ofDays(1);
+    /** One that waited for so long shows old dates. */
+    static final Duration DEMO_WAITS = Duration.ofDays(14);
     private static final int MOST_DEMOS = 50;
 
     public record User(UUID id, String name, String email, boolean isDemo) {}
@@ -60,8 +62,10 @@ public class Accounts {
         return found.get().id();
     }
 
+    boolean isFull() { return db.sql("select count(*) from users where is_demo").query(Integer.class).single() >= MOST_DEMOS; }
+
     UUID createDemo() {
-        if (db.sql("select count(*) from users where is_demo").query(Integer.class).single() >= MOST_DEMOS) throw new Problem(HttpStatus.SERVICE_UNAVAILABLE, "Too many people try the demo now. Come back later, or create an account.");
+        if (isFull()) throw new Problem(HttpStatus.SERVICE_UNAVAILABLE, "Too many people try the demo now. Come back later, or create an account.");
         var id = UUID.randomUUID();
         db.sql("insert into users (id, name, email, password_hash, is_demo, created_at) values (?, 'Guest', ?, ?, true, ?)").params(id, id + "@demo.invalid", nobody, clock.instant().atOffset(ZoneOffset.UTC)).update();
         return id;
@@ -85,7 +89,8 @@ public class Accounts {
 
     @Scheduled(initialDelay = 60_000, fixedDelay = 3_600_000)
     public void deleteOldDemos() {
-        for (var id : db.sql("select id from users where is_demo and created_at < ?").param(clock.instant().minus(DEMO_LIVES).atOffset(ZoneOffset.UTC)).query(UUID.class).list()) {
+        for (var id : db.sql("select id from users where is_demo and created_at < case when is_waiting then ? else ? end")
+                .params(clock.instant().minus(DEMO_WAITS).atOffset(ZoneOffset.UTC), clock.instant().minus(DEMO_LIVES).atOffset(ZoneOffset.UTC)).query(UUID.class).list()) {
             try { delete(id); } catch (RuntimeException problem) { LoggerFactory.getLogger(Accounts.class).error("A demo could not be deleted", problem); }
         }
     }
