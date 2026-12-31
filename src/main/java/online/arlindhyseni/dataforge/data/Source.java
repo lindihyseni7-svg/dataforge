@@ -124,6 +124,8 @@ public class Source {
         var limit = clock.schedule(request::cancel, SECONDS, TimeUnit.SECONDS);
         try {
             return client.execute(request, response -> {
+                var left = response.getFirstHeader("X-RateLimit-Remaining");
+                if (response.getCode() == 429 || response.getCode() == 403 && left != null && "0".equals(left.getValue())) throw Problem.badInput("The address had too many requests from this server. Try again later, or use a key.");
                 if (response.getCode() == 401 || response.getCode() == 403) throw Problem.badInput("The address asks for a sign-in or a key (status " + response.getCode() + ").");
                 if (response.getCode() >= 300 && response.getCode() < 400) throw Problem.badInput("The address has moved. Write the new one, so your key goes only there.");
                 if (response.getCode() != 200) throw Problem.badInput("The address answered with status " + response.getCode() + ".");

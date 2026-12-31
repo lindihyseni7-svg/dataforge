@@ -21,6 +21,7 @@ class SourceTest {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         home = "http://127.0.0.1:" + server.getAddress().getPort();
         server.createContext("/file", exchange -> { exchange.sendResponseHeaders(200, 3); exchange.getResponseBody().write("a,b".getBytes()); exchange.close(); });
+        server.createContext("/busy", exchange -> { exchange.getResponseHeaders().add("X-RateLimit-Remaining", "0"); exchange.sendResponseHeaders(403, -1); exchange.close(); });
         server.createContext("/moved", exchange -> { exchange.getResponseHeaders().add("Location", "/file"); exchange.sendResponseHeaders(302, -1); exchange.close(); });
         server.createContext("/big", exchange -> { exchange.sendResponseHeaders(200, 0); try (var body = exchange.getResponseBody()) { for (var part = 0; part < 100; part++) body.write(new byte[100_000]); } catch (java.io.IOException closed) { /* The other side has stopped, as it should. */ } });
         server.start();
@@ -37,6 +38,7 @@ class SourceTest {
     @Test
     void saysWhatIsWrong() {
         assertThatThrownBy(() -> new Source(true).download(home + "/nothing")).hasMessage("The address answered with status 404.");
+        assertThatThrownBy(() -> new Source(true).download(home + "/busy")).hasMessageStartingWith("The address had too many requests");
         assertThatThrownBy(() -> new Source(true).download(home + "/big")).hasMessage("The file has more than 5 MB.");
         assertThatThrownBy(() -> new Source(true).download("ftp://example.com/a")).hasMessageContaining("https://");
         assertThatThrownBy(() -> new Source(false).download("http://localhost:5432/")).hasMessageContaining("ports");
