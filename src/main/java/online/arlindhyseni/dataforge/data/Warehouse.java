@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
+import online.arlindhyseni.dataforge.read.Sheet;
+import online.arlindhyseni.dataforge.recipe.RawFile;
 import online.arlindhyseni.dataforge.recipe.Recipe;
 import online.arlindhyseni.dataforge.recipe.Recipe.Type;
 import online.arlindhyseni.dataforge.web.Problem;
@@ -55,7 +57,7 @@ public class Warehouse {
 
     public static List<Field> fieldsOf(Recipe recipe) {
         var fields = new ArrayList<Field>();
-        for (var column : recipe.kept()) fields.add(new Field("c" + fields.size(), column.label(), column.type()));
+        for (var column : recipe.kept()) fields.add(new Field("c" + fields.size(), column.label(), recipe.isMasked(column.name()) ? Type.TEXT : column.type()));
         return fields;
     }
 
@@ -102,6 +104,26 @@ public class Warehouse {
 
     public void drop(String table) {
         if (table != null) db.sql("drop table if exists " + table).update();
+    }
+
+    /**
+     * Puts the rows of two tables next to each other where the keys are the same, and gives them as a new file.
+     * Capitals don't matter. With "keepAll" the rows of the left table stay also when the right one has nothing for them.
+     */
+    public byte[] join(Table left, Table right, String rightName, String leftKey, String rightKey, boolean keepAll) {
+        var sheet = new Sheet();
+        var names = new ArrayList<String>(left.fields().stream().map(Field::label).toList());
+        var added = right.fields().stream().filter(field -> !field.key().equals(rightKey)).toList();
+        for (var field : added) names.add(names.stream().anyMatch(name -> name.equalsIgnoreCase(field.label())) ? field.label() + " (" + rightName + ")" : field.label());
+        sheet.add(names);
+        var fields = new ArrayList<Field>(left.fields());
+        fields.addAll(added);
+        var columns = left.fields().stream().map(field -> "l." + field.key()).collect(Collectors.joining(", ")) + added.stream().map(field -> ", r." + field.key()).collect(Collectors.joining());
+        var both = new Table("", fields);
+        db.sql("select " + columns + " from " + left.name() + " l " + (keepAll ? "left " : "") + "join " + right.name() + " r on lower(l." + left.field(leftKey).key() + "::text) = lower(r." + right.field(rightKey).key() + "::text) order by l.line, r.line limit " + (RawFile.MOST_ROWS + 1))
+                .withFetchSize(1_000).query(row -> { sheet.add(java.util.Arrays.stream(cells(both, row)).map(value -> switch (value) { case null -> ""; case BigDecimal number -> number.toPlainString(); case Boolean yes -> yes ? "Yes" : "No"; default -> value.toString(); }).toList()); });
+        if (sheet.rows() == 0) throw Problem.badInput("No row of the two tables has the same value. Check the columns that you chose.");
+        return sheet.bytes();
     }
 
     /** How full each column is, and what is in it. */
