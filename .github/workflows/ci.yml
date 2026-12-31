@@ -38,7 +38,7 @@ jobs:
         with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
       - name: Check the web app
         working-directory: web
-        run: npm ci && npm run lint && npx tsc --noEmit
+        run: npm ci && npm run lint && npx tsc --noEmit && npm test
       - name: Start the whole app
         run: docker compose up -d --build --wait --wait-timeout 120
       - name: Test in the browser
@@ -47,6 +47,6 @@ jobs:
       - name: The demo loads real earthquakes
         run: |
           curl -sf -c jar -X POST http://localhost:5090/api/account/demo > /dev/null
-          timeout 60 sh -c 'until curl -sf -b jar http://localhost:5090/api/datasets | jq -e ".[] | select(.fromAddress and .status == \"DONE\" and .rows > 0)"; do sleep 3; done'
+          timeout 60 sh -c 'until curl -sf -b jar http://localhost:5090/api/datasets | jq -e ".[] | select(.kind == \"ADDRESS\" and .status == \"DONE\" and .rows > 0)"; do sleep 3; done'
       - if: failure()
         run: docker compose logs app
