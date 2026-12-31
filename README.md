@@ -93,6 +93,7 @@ flowchart LR
 | Columns are found by name | A source may move its columns. A missing one stops the run with a clear message |
 | Tables have columns `c0`, `c1`, … | Nothing that a person wrote becomes a part of an SQL command |
 | Suggestions come from fixed rules, not from AI | The same file always gets the same answer, and each one can be explained and tested |
+| Two demos are filled before anybody asks | Filling one takes many seconds on the free server. They wait in the database, so one is ready also after the server slept |
 | The preview runs the real pipeline | What you see is what the run does. There is no second version of the logic in the browser |
 
 ### The quality score
