@@ -8,7 +8,6 @@ import java.nio.charset.CharacterCodingException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -29,7 +28,7 @@ public final class RawFile {
     public RawFile(byte[] content) {
         text = decode(content);
         if (text.isBlank()) throw Problem.badInput("The file is empty.");
-        if (text.indexOf('\0') >= 0) throw Problem.badInput("This is not a CSV file. Save the table as CSV first.");
+        if (text.indexOf('\0') >= 0) throw Problem.badInput("This is not a table that DataForge can read. Excel, CSV, JSON, XML and ZIP are possible.");
         separator = findSeparator(text);
         var first = new ArrayList<String>();
         read(1, -1, (line, cells) -> first.addAll(List.of(cells)));
@@ -42,13 +41,6 @@ public final class RawFile {
     /** Gives each row with its number in the file. Every row gets as many cells as there are headers. */
     public void forEachRow(int most, BiConsumer<Integer, String[]> use) {
         read(most, headers.size(), use);
-    }
-
-    /** The same, with only these columns in this order. The order in the file doesn't matter. */
-    public void forEachRow(int most, List<String> names, BiConsumer<Integer, String[]> use) {
-        var places = names.stream().mapToInt(headers::indexOf).toArray();
-        for (var index = 0; index < places.length; index++) if (places[index] < 0) throw Problem.badInput("The file has no column \"" + names.get(index) + "\" any more.");
-        forEachRow(most, (line, cells) -> use.accept(line, Arrays.stream(places).mapToObj(place -> cells[place]).toArray(String[]::new)));
     }
 
     private void read(int most, int width, BiConsumer<Integer, String[]> use) {
@@ -69,7 +61,7 @@ public final class RawFile {
         }
     }
 
-    private static String decode(byte[] content) {
+    public static String decode(byte[] content) {
         String text;
         try {
             text = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(content)).toString();

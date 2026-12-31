@@ -66,15 +66,44 @@ class PipelineTest {
         assertThat(rows).containsExactly(List.of("Çlirim", "Pejë; qendër"), List.of("Blerta", ""));
         assertThat(file("\ufeffa\tA\t\n1\t2\t3").headers()).containsExactly("a", "A 2", "column 3");
         assertThatThrownBy(() -> file(" \n")).isInstanceOf(Problem.class).hasMessage("The file is empty.");
-        assertThatThrownBy(() -> file("PK\0\0")).hasMessageContaining("not a CSV file");
+        assertThatThrownBy(() -> file("PK\0\0")).hasMessageContaining("not a table");
     }
 
     @Test
     void columnsAreFoundByNameAndNotByPlace() {
+        var recipe = new Recipe(List.of(new Column("a", "A", Type.TEXT, true), new Column("b", "B", Type.TEXT, true)), List.of(), List.of());
         var rows = new ArrayList<List<String>>();
-        file("new,b,a\n9,2,1").forEachRow(10, List.of("a", "b"), (line, cells) -> rows.add(List.of(cells)));
+        recipe.read(file("new,b,a\n9,2,1"), 10, (line, cells) -> rows.add(List.of(cells)));
         assertThat(rows).containsExactly(List.of("1", "2"));
-        assertThatThrownBy(() -> file("a\n1").forEachRow(10, List.of("a", "b"), (line, cells) -> {})).hasMessage("The file has no column \"b\" any more.");
+        assertThatThrownBy(() -> recipe.read(file("a\n1"), 10, (line, cells) -> {})).hasMessage("The file has no column \"b\" any more.");
+    }
+
+    @Test
+    void newColumnsAreCalculated() {
+        var recipe = new Recipe(List.of(new Column("total", "Total", Type.NUMBER, true), new Column("pieces", "Pieces", Type.NUMBER, true), new Column("when", "When", Type.DATE, true), new Column("mail", "Mail", Type.TEXT, true), new Column("one", "One", Type.NUMBER, true, true), new Column("day", "Day", Type.TEXT, true, true), new Column("from", "From", Type.TEXT, true, true)),
+                List.of(new Step(StepKind.MATH, "one", "total", "DIVIDE", "pieces"), new Step(StepKind.ROUND, "one", null, "2"), new Step(StepKind.PART, "day", "when", "WEEKDAY"), new Step(StepKind.PART, "from", "mail", "DOMAIN"), new Step(StepKind.MASK, "mail", null, "LAST")), List.of());
+        recipe.check(List.of("total", "pieces", "when", "mail"));
+        var pipeline = new Pipeline(recipe);
+        assertThat(((Pipeline.Loaded) pipeline.clean(new String[] {"1.000,00 €", "3", "31.12.2026", "ana@Example.com", "", "", ""})).values()).containsExactly(new BigDecimal("1000.00"), new BigDecimal("3"), java.time.LocalDate.of(2026, 12, 31), "•••• .com", new BigDecimal("333.33"), "Thursday", "example.com");
+        assertThat(((Pipeline.Loaded) pipeline.clean(new String[] {"5", "0", "", "", "", "", ""})).values()[4]).isNull();
+        assertThatThrownBy(() -> recipe.check(List.of("total", "pieces", "when", "mail", "one"))).isInstanceOf(Problem.class);
+    }
+
+    @Test
+    void hiddenValuesAreNotInTheReasons() {
+        var recipe = new Recipe(List.of(new Column("mail", "Mail", Type.TEXT, true)), List.of(new Step(StepKind.MASK, "mail", null, "HIDE")), List.of(new Rule(RuleKind.UNIQUE, "mail", null, null, null)));
+        var pipeline = new Pipeline(recipe);
+        pipeline.clean(new String[] {"ana@example.com"});
+        assertThat(((Pipeline.Rejected) pipeline.clean(new String[] {"ana@example.com"})).reason()).isEqualTo("Mail: the value was there before");
+        assertThat(pipeline.masked(new String[] {"ana@example.com"})).containsExactly("••••");
+    }
+
+    @Test
+    void wordsForNothingAndNumbersToCompare() {
+        var pipeline = with(List.of(new Step(StepKind.BLANK, null, null, null), new Step(StepKind.SWAP, "city", "pristina", "Prishtina"), new Step(StepKind.KEEP, "price", "MORE", "10")));
+        assertThat(result(pipeline, "1", "PRISTINA", "11")).isEqualTo(List.of("1", "Prishtina", "11"));
+        assertThat(result(pipeline, "1", "n/a", "12")).isEqualTo(List.of("1", "", "12"));
+        assertThat(result(pipeline, "1", "Peja", "-")).isEqualTo("Filtered out");
     }
 
     @Test

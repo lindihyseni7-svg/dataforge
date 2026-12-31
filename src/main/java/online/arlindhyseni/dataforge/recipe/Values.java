@@ -22,6 +22,10 @@ public final class Values {
     private static final Pattern CURRENCY = Pattern.compile("^(?:[€$£]|EUR|USD|GBP|CHF|ALL)|(?:[€$£%]|EUR|USD|GBP|CHF|ALL)$", Pattern.CASE_INSENSITIVE);
     private static final Pattern SPACES = Pattern.compile("[\\s\\u00a0\\u202f]+");
     private static final Pattern NUMBER = Pattern.compile("[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d{1,2})?");
+    private static final Pattern MAYBE_DATE = Pattern.compile("(\\d{1,4}[-./ ].*\\d.*|[A-Za-z]{3,9} \\d{1,2}, \\d{4})");
+    /** Words that people write into a cell when they mean that there is nothing. */
+    private static final Set<String> NOTHING = Set.of("n/a", "na", "null", "none", "nil", "-", "--", "—", "?", "unknown", "#n/a", "nan", "not available", "s'ka", "ska");
+    public static boolean isNothing(String text) { return text.length() < 16 && NOTHING.contains(text.strip().toLowerCase(Locale.ROOT)); }
     private static final Set<String> YES = Set.of("yes", "true", "1", "y", "po"), NO = Set.of("no", "false", "0", "n", "jo");
 
     /** The day comes before the month, as in most of Europe. "uuuu" with the strict style refuses days like 31 February. */
@@ -56,6 +60,8 @@ public final class Values {
 
     static LocalDate date(String text) {
         var plain = text.strip();
+        // Most texts are no dates, and trying all ways costs time.
+        if (!MAYBE_DATE.matcher(plain).matches()) return null;
         if (plain.length() < 6 || plain.length() > 40) return null;
         for (var format : DATES) {
             try { return LocalDate.parse(plain, format); } catch (DateTimeParseException ignored) { /* The next way to write it. */ }

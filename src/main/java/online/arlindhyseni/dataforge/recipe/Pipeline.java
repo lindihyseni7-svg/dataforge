@@ -28,9 +28,18 @@ public final class Pipeline {
     private final List<Set<String>> seenBySteps = new ArrayList<>();
     private final List<Set<Object>> seenByRules = new ArrayList<>();
     private final int[] stepColumns, ruleColumns;
+    /** How each column is hidden at the end, or null. */
+    private final String[] masks;
+    private final byte[] salt;
 
-    public Pipeline(Recipe recipe) {
+    public Pipeline(Recipe recipe) { this(recipe, new byte[0]); }
+
+    /** The salt makes the codes of this dataset different from those of all others. */
+    public Pipeline(Recipe recipe, byte[] salt) {
         this.recipe = recipe;
+        this.salt = salt;
+        masks = new String[recipe.columns().size()];
+        recipe.steps().stream().filter(step -> step.kind() == StepKind.MASK).forEach(step -> masks[recipe.indexOf(step.column())] = step.value());
         changedBySteps = new long[recipe.steps().size()];
         rejectedByRules = new long[recipe.rules().size()];
         stepColumns = recipe.steps().stream().mapToInt(step -> step.column() == null ? -1 : recipe.indexOf(step.column())).toArray();
@@ -49,7 +58,10 @@ public final class Pipeline {
                 var key = stepColumns[index] < 0 ? String.join("\u001f", cells) : cells[stepColumns[index]];
                 // Two empty cells don't say that two rows are the same.
                 if (!key.isEmpty() && !seenBySteps.get(index).add(key)) { changedBySteps[index]++; return new Removed("Duplicate"); }
-            } else {
+            } else if (step.makes()) {
+                var made = step.kind() == StepKind.MATH ? math(cells[recipe.indexOf(step.find())], step.value(), cells[recipe.indexOf(step.other())]) : part(cells[recipe.indexOf(step.find())], step.value());
+                if (!made.equals(cells[stepColumns[index]])) { cells[stepColumns[index]] = made; changedBySteps[index]++; }
+            } else if (step.kind() != StepKind.MASK) {
                 var from = stepColumns[index] < 0 ? 0 : stepColumns[index];
                 var to = stepColumns[index] < 0 ? cells.length : from + 1;
                 for (var cell = from; cell < to; cell++) {
@@ -66,15 +78,24 @@ public final class Pipeline {
             typed[index] = Values.read(cells[index], column.type());
             if (typed[index] == null && column.keep()) {
                 rejectedByTypes++;
-                return new Rejected(column.label() + ": \"" + cut(cells[index]) + "\" is not " + switch (column.type()) {
+                return new Rejected(column.label() + ": " + say(index, cells[index]) + " is not " + switch (column.type()) {
                     case NUMBER -> "a number"; case DATE -> "a date"; case TIME -> "a date with a time"; case YES_NO -> "yes or no"; case TEXT -> "a text";
                 });
             }
         }
 
         for (var index = 0; index < recipe.rules().size(); index++) {
-            var problem = breaks(recipe.rules().get(index), typed[ruleColumns[index]], seenByRules.get(index));
+            var problem = breaks(recipe.rules().get(index), typed[ruleColumns[index]], seenByRules.get(index), ruleColumns[index]);
             if (problem != null) { rejectedByRules[index]++; return new Rejected(recipe.columns().get(ruleColumns[index]).label() + problem); }
+        }
+
+        // Last, because the rules have to see the real values.
+        for (var index = 0; index < recipe.steps().size(); index++) {
+            var step = recipe.steps().get(index);
+            if (step.kind() != StepKind.MASK || typed[stepColumns[index]] == null) continue;
+            cells[stepColumns[index]] = Personal.mask(typed[stepColumns[index]].toString(), step.value(), salt);
+            typed[stepColumns[index]] = cells[stepColumns[index]];
+            changedBySteps[index]++;
         }
 
         var kept = new ArrayList<Object>();
@@ -82,11 +103,45 @@ public final class Pipeline {
         return new Loaded(kept.toArray());
     }
 
+    /** A row for the list of problems. What is hidden in the table is hidden there too. */
+    public String[] masked(String[] cells) {
+        var result = cells.clone();
+        for (var index = 0; index < result.length; index++) if (masks[index] != null && !result[index].isBlank()) result[index] = Personal.mask(result[index], masks[index], salt);
+        return result;
+    }
+
+    private String say(int column, String text) { return masks[column] == null ? "\"" + cut(text) + "\"" : "the value"; }
+
+    private static String math(String left, String how, String right) {
+        BigDecimal a = left.isBlank() ? null : Values.number(left), b = right.isBlank() ? null : Values.number(right);
+        if (a == null || b == null || how.equals("DIVIDE") && b.signum() == 0) return "";
+        var result = switch (how) { case "ADD" -> a.add(b); case "SUBTRACT" -> a.subtract(b); case "MULTIPLY" -> a.multiply(b); default -> a.divide(b, 6, java.math.RoundingMode.HALF_UP); };
+        return result.signum() == 0 ? "0" : result.stripTrailingZeros().toPlainString();
+    }
+
+    private static String part(String cell, String which) {
+        var text = cell.strip();
+        if (text.isEmpty()) return "";
+        return switch (which) {
+            case "FIRST" -> text.split("\\s+")[0];
+            case "LAST" -> { var words = text.split("\\s+"); yield words[words.length - 1]; }
+            case "DOMAIN" -> { var place = text.lastIndexOf('@'); yield place > 0 ? text.substring(place + 1).toLowerCase(Locale.ROOT) : text.replaceFirst("(?i)^https?://", "").replaceFirst("(?i)^www\\.", "").replaceFirst("[/:?#].*$", "").toLowerCase(Locale.ROOT); }
+            default -> {
+                var date = Values.date(text);
+                yield date == null ? "" : which.equals("YEAR") ? "" + date.getYear() : which.equals("MONTH") ? "%d-%02d".formatted(date.getYear(), date.getMonthValue()) : date.getDayOfWeek().getDisplayName(java.time.format.TextStyle.FULL, Locale.ENGLISH);
+            }
+        };
+    }
+
     private static boolean keeps(Step step, String cell) {
         var value = step.value() == null ? "" : step.value();
         return switch (step.find()) {
             case "EQUALS" -> cell.strip().equalsIgnoreCase(value.strip());
             case "NOT_EQUALS" -> !cell.strip().equalsIgnoreCase(value.strip());
+            case "MORE", "LESS" -> {
+                var number = cell.isBlank() ? null : Values.number(cell);
+                yield number != null && (step.find().equals("MORE") ? number.compareTo(Values.number(value)) > 0 : number.compareTo(Values.number(value)) < 0);
+            }
             case "CONTAINS" -> cell.toLowerCase(Locale.ROOT).contains(value.toLowerCase(Locale.ROOT));
             default -> !cell.isBlank();
         };
@@ -104,7 +159,13 @@ public final class Pipeline {
             };
             case REPLACE -> cell.replace(step.find(), step.value() == null ? "" : step.value());
             case FILL -> cell.isBlank() ? step.value() : cell;
-            case KEEP, DEDUPE -> cell;
+            case SWAP -> cell.strip().equalsIgnoreCase(step.find().strip()) ? step.value() : cell;
+            case BLANK -> Values.isNothing(cell) ? "" : cell;
+            case ROUND -> {
+                var number = cell.isBlank() ? null : Values.number(cell);
+                yield number == null ? cell : number.setScale(Integer.parseInt(step.value()), java.math.RoundingMode.HALF_UP).toPlainString();
+            }
+            case KEEP, DEDUPE, MATH, PART, MASK -> cell;
         };
     }
 
@@ -119,18 +180,19 @@ public final class Pipeline {
     }
 
     /** The rest of the sentence that says what is wrong, or null. Only "required" cares about empty cells. */
-    private static String breaks(Rule rule, Object value, Set<Object> seen) {
+    private String breaks(Rule rule, Object value, Set<Object> seen, int column) {
         if (value == null) return rule.kind() == RuleKind.REQUIRED ? " is empty" : null;
         return switch (rule.kind()) {
             case REQUIRED -> null;
             case RANGE -> {
                 var number = (BigDecimal) value;
-                yield rule.min() != null && number.compareTo(rule.min()) < 0 ? ": " + number.toPlainString() + " is less than " + rule.min().toPlainString()
-                        : rule.max() != null && number.compareTo(rule.max()) > 0 ? ": " + number.toPlainString() + " is more than " + rule.max().toPlainString() : null;
+                var said = masks[column] == null ? number.toPlainString() : "the value";
+                yield rule.min() != null && number.compareTo(rule.min()) < 0 ? ": " + said + " is less than " + rule.min().toPlainString()
+                        : rule.max() != null && number.compareTo(rule.max()) > 0 ? ": " + said + " is more than " + rule.max().toPlainString() : null;
             }
-            case ONE_OF -> rule.values().stream().anyMatch(allowed -> allowed.strip().equalsIgnoreCase(value.toString())) ? null : ": \"" + cut(value.toString()) + "\" is not allowed";
+            case ONE_OF -> rule.values().stream().anyMatch(allowed -> allowed.strip().equalsIgnoreCase(value.toString())) ? null : ": " + say(column, value.toString()) + " is not allowed";
             // 1.0 and 1.00 are the same number.
-            case UNIQUE -> seen.add(value instanceof BigDecimal number ? number.stripTrailingZeros() : value) ? null : ": \"" + cut(value.toString()) + "\" was there before";
+            case UNIQUE -> seen.add(value instanceof BigDecimal number ? number.stripTrailingZeros() : value) ? null : ": " + say(column, value.toString()) + " was there before";
         };
     }
 
