@@ -12,3 +12,6 @@ services:
         sync: false
       - key: FORWARDED_HEADERS
         value: native
+      # Encrypts the passwords of databases and APIs. Render makes it once and keeps it.
+      - key: SECRETS_KEY
+        generateValue: true

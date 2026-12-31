@@ -19,5 +19,7 @@ springdoc.api-docs.path: /api/description
 dataforge:
   # Only for tests: lets the app read files from the own computer.
   allow-private-addresses: false
+  # Encrypts the passwords of databases and APIs. Without it they are used once and not kept.
+  secrets-key: ${SECRETS_KEY:}
   worker: true
   demo-url: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.csv
