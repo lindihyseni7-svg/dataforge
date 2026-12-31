@@ -4,12 +4,18 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.UnknownHostException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 import javax.net.ssl.SSLException;
+import online.arlindhyseni.dataforge.read.JsonTable;
 import online.arlindhyseni.dataforge.recipe.RawFile;
 import online.arlindhyseni.dataforge.web.Problem;
 import org.apache.hc.client5.http.DnsResolver;
@@ -26,7 +32,7 @@ import org.springframework.stereotype.Component;
 /** Downloads a file that a person named. The address could point into the own network, so each connection is checked, also after a redirect. */
 @Component
 public class Source {
-    private static final int SECONDS = 20;
+    private static final int SECONDS = 20, MOST_PAGES = 20;
 
     static class Refused extends UnknownHostException {
         Refused() { super("private address"); }
@@ -66,12 +72,60 @@ public class Source {
         }
     }
 
-    public byte[] download(String address) {
-        var request = new HttpGet(check(address));
+    /** A page of an answer, and the address of the next one, if the server names it. */
+    private record Answer(byte[] content, String next) {}
+
+    public byte[] download(String address) { return get(direct(address), null, null).content(); }
+
+    /** The address in the browser shows a page around the table. These lead to the table itself. */
+    static String direct(String address) {
+        var sheet = Pattern.compile("^https://docs\\.google\\.com/spreadsheets/d/([\\w-]+)(?:/[^?#]*)?(?:\\?[^#]*)?(?:#(.*))?$").matcher(address.strip());
+        if (sheet.matches() && !address.contains("/pub") && !address.contains("/export")) {
+            var tab = Pattern.compile("gid=(\\d+)").matcher(address);
+            return "https://docs.google.com/spreadsheets/d/" + sheet.group(1) + "/export?format=csv" + (tab.find() ? "&gid=" + tab.group(1) : "");
+        }
+        var github = Pattern.compile("^https://github\\.com/([^/]+/[^/]+)/blob/(.+)$").matcher(address.strip());
+        return github.matches() ? "https://raw.githubusercontent.com/" + github.group(1) + "/" + github.group(2) : address;
+    }
+
+    /** All pages of an API, as texts. A server names the next page with "Link", or it has a number for the page in its address. */
+    public List<String> pages(String address, String header, String secret, String pageBy) {
+        var pages = new ArrayList<String>();
+        var size = 0;
+        var next = pageBy == null ? address : with(address, pageBy, 1);
+        while (next != null && pages.size() < MOST_PAGES) {
+            var answer = get(next, header, secret);
+            var text = RawFile.decode(answer.content());
+            size += answer.content().length;
+            if (size > RawFile.MOST_BYTES) throw Problem.badInput("The answer has more than 5 MB.");
+            // An empty page is the end. Some servers give the last page again and again.
+            if (!pages.isEmpty() && (text.equals(pages.getLast()) || JsonTable.count(text, null) == 0)) break;
+            pages.add(text);
+            next = pageBy != null ? with(address, pageBy, pages.size() + 1) : answer.next();
+        }
+        return pages;
+    }
+
+    private static String with(String address, String name, int page) {
+        var plain = address.strip().replaceFirst("([?&])" + Pattern.quote(name) + "=[^&#]*&?", "$1").replaceFirst("[?&]$", "");
+        return plain + (plain.contains("?") ? "&" : "?") + URLEncoder.encode(name, StandardCharsets.UTF_8) + "=" + page;
+    }
+
+    private Answer get(String address, String header, String secret) {
+        var from = check(address);
+        var request = new HttpGet(from);
+        request.setHeader("Accept", "application/json, text/csv, */*;q=0.8");
+        if (secret != null) {
+            request.setHeader(header, secret);
+            // Another server could be behind a redirect, and it must not get the key.
+            request.setConfig(RequestConfig.custom().setRedirectsEnabled(false).setResponseTimeout(15, TimeUnit.SECONDS).build());
+        }
         // The other limits are for one pause. This one is for all of it, against servers that send one letter at a time.
         var limit = clock.schedule(request::cancel, SECONDS, TimeUnit.SECONDS);
         try {
             return client.execute(request, response -> {
+                if (response.getCode() == 401 || response.getCode() == 403) throw Problem.badInput("The address asks for a sign-in or a key (status " + response.getCode() + ").");
+                if (response.getCode() >= 300 && response.getCode() < 400) throw Problem.badInput("The address has moved. Write the new one, so your key goes only there.");
                 if (response.getCode() != 200) throw Problem.badInput("The address answered with status " + response.getCode() + ".");
                 if (response.getEntity() == null) throw Problem.badInput("The file is empty.");
                 var result = new ByteArrayOutputStream();
@@ -83,7 +137,7 @@ public class Source {
                         if (result.size() > RawFile.MOST_BYTES) { request.cancel(); throw Problem.badInput("The file has more than 5 MB."); }
                     }
                 }
-                return result.toByteArray();
+                return new Answer(result.toByteArray(), next(from, response.getHeaders("Link")));
             });
         } catch (Refused refused) {
             throw Problem.badInput("This address is in a private network.");
@@ -96,6 +150,19 @@ public class Source {
         } finally {
             limit.cancel(false);
         }
+    }
+
+    /** Only on the same server, because the key is sent along. */
+    private static String next(URI from, org.apache.hc.core5.http.Header[] links) {
+        for (var link : links) {
+            var found = Pattern.compile("<([^>]+)>\\s*;[^,]*rel=\"?next\"?").matcher(link.getValue());
+            if (!found.find()) continue;
+            try {
+                var next = from.resolve(found.group(1));
+                if (from.getHost().equalsIgnoreCase(next.getHost()) && from.getScheme().equalsIgnoreCase(next.getScheme()) && from.getPort() == next.getPort()) return next.toString();
+            } catch (IllegalArgumentException wrong) { /* Then there is no next page. */ }
+        }
+        return null;
     }
 
     static boolean isPublic(InetAddress address) {

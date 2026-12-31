@@ -67,4 +67,47 @@ class SourceTest {
         assertThat(Warehouse.niceStep(37)).isEqualByComparingTo("50");
         assertThat(Warehouse.niceStep(0.12)).isEqualByComparingTo("0.2");
     }
+
+    @Test
+    void readsAllPagesAndKeepsTheKeyAtHome() {
+        var keys = new java.util.ArrayList<String>();
+        server.createContext("/list", exchange -> {
+            keys.add(exchange.getRequestHeaders().getFirst("X-Key"));
+            var page = exchange.getRequestURI().getQuery();
+            var body = (page == null || page.contains("p=1") ? "[{\"a\":1}]" : page.contains("p=2") ? "[{\"a\":2}]" : "[]").getBytes();
+            if (page == null) exchange.getResponseHeaders().add("Link", "</list?p=2>; rel=\"next\"");
+            exchange.sendResponseHeaders(200, body.length); exchange.getResponseBody().write(body); exchange.close();
+        });
+        var source = new Source(true);
+        assertThat(source.pages(home + "/list", "X-Key", "abc", null)).containsExactly("[{\"a\":1}]", "[{\"a\":2}]");
+        assertThat(source.pages(home + "/list", null, null, "p")).hasSize(2);
+        assertThat(keys).startsWith("abc", "abc").endsWith((String) null);
+        assertThatThrownBy(() -> source.pages(home + "/moved", "X-Key", "abc", null)).hasMessageContaining("has moved");
+    }
+
+    @Test
+    void findsTheTableBehindAPage() {
+        assertThat(Source.direct("https://docs.google.com/spreadsheets/d/abc_1-2/edit?usp=sharing#gid=7")).isEqualTo("https://docs.google.com/spreadsheets/d/abc_1-2/export?format=csv&gid=7");
+        assertThat(Source.direct("https://docs.google.com/spreadsheets/d/abc/edit")).isEqualTo("https://docs.google.com/spreadsheets/d/abc/export?format=csv");
+        assertThat(Source.direct("https://github.com/a/b/blob/main/x/y.csv")).isEqualTo("https://raw.githubusercontent.com/a/b/main/x/y.csv");
+        assertThat(Source.direct("https://example.com/a.csv")).isEqualTo("https://example.com/a.csv");
+    }
+
+    @Test
+    void passwordsAreLocked() {
+        var secrets = new Secrets("a key of the server");
+        var locked = secrets.lock("very secret");
+        assertThat(new String(locked, java.nio.charset.StandardCharsets.ISO_8859_1)).doesNotContain("secret");
+        assertThat(secrets.open(locked)).isEqualTo("very secret");
+        assertThat(secrets.lock("very secret")).isNotEqualTo(locked);
+        assertThatThrownBy(() -> new Secrets("another").open(locked)).hasMessageContaining("key of the server has changed");
+        assertThat(new Secrets("").lock("very secret")).isNull();
+    }
+
+    @Test
+    void databasesInThePrivateNetworkAreRefused() {
+        var closed = new OtherDatabase(false);
+        assertThatThrownBy(() -> closed.tables(new OtherDatabase.Login("127.0.0.1", 5432, "postgres", "a", "b"))).hasMessage("This address is in a private network.");
+        assertThatThrownBy(() -> closed.tables(new OtherDatabase.Login("example.com/x?sslmode=disable&", 5432, "postgres", "a", "b"))).hasMessageContaining("name of the server");
+    }
 }
