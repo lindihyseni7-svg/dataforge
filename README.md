@@ -4,7 +4,9 @@
 
 Real files have dates in three formats, prices with and without a currency, the same city written in four ways, and rows that make no sense. DataForge reads such data from files, APIs and databases, finds the mistakes, suggests how to repair them, and shows every change before it happens. The result is a table in PostgreSQL that you can search, draw, join, download and share.
 
-**[Open the online demo](https://dataforge-dtxa.onrender.com/)**, without an email. The free server sleeps when nobody uses it, so the first visit can take a minute.
+<a href="https://dataforge-dtxa.onrender.com"><img src="docs/live.svg" alt="Open the live site" width="330"></a>
+
+*The free server sleeps when nobody uses it, so the first page can need up to a minute to load. After that it is fast. No e-mail needed.*
 
 ![The start page: a smith at an anvil, and a row of data that is being cleaned](docs/images/start.webp)
 
