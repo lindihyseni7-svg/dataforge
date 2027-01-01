@@ -176,3 +176,5 @@ All are from Flickr under [CC BY 2.0](https://creativecommons.org/licenses/by/2.
 ---
 
 Created by [Arlind Hyseni](https://arlindhyseni.online)
+
+[MIT License](LICENSE). The photos keep their own licence, CC BY 2.0.
